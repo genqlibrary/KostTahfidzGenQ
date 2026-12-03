@@ -49,4 +49,15 @@ function filterTable(inputId,tableId){let q=document.getElementById(inputId).val
 function csvDownload(name,rows){let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.csv';a.click();URL.revokeObjectURL(url);toast('File CSV berhasil dibuat')}
 function exportCSV(type){if(type==='students')csvDownload('SatuDataGenQ-data-santri',[['ID','Nama','Jenis','Kamar','Kelompok','No HP','Wali','No WA Wali'],...db.students.map(s=>[s.id,s.name,s.gender,s.room,s.group,s.phone,s.guardian,s.guardianPhone])]);if(type==='attendance')csvDownload('SatuDataGenQ-presensi',[['Tanggal','ID Santri','Nama','Masuk','Keluar','Status','Keterangan'],...db.attendance.map(a=>[a.date,a.studentId,a.name,a.inTime,a.outTime,a.status,a.note])]);if(type==='monthly'){let m=document.getElementById('reportMonth')?.value||monthNow(),list=db.attendance.filter(x=>x.date.startsWith(m));csvDownload('SatuDataGenQ-rekap-'+m,[['Bulan',m],['Nama','Hadir','Izin','Sakit','Alfa','Total'],...db.students.map(s=>{let a=list.filter(x=>x.studentId===s.id);return [s.name,...['Hadir','Izin','Sakit','Alfa'].map(t=>a.filter(x=>x.status===t).length),a.length]})])}}
 render();
+</script><script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL = 'ISI_PROJECT_URL_KAMU';
+  const SUPABASE_KEY = 'ISI_PUBLISHABLE_KEY_KAMU';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.supabaseClient = supabase;
+
+  console.log('SatuDataGenQ terhubung ke Supabase!');
 </script></body></html>
