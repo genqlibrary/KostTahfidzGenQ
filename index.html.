@@ -52,8 +52,8 @@ render();
 </script><script type="module">
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-  const SUPABASE_URL = 'ISI_PROJECT_URL_KAMU';
-  const SUPABASE_KEY = 'ISI_PUBLISHABLE_KEY_KAMU';
+  const SUPABASE_URL = 'https://cpagfmhsrcbjlfyydxny.supabase.co/rest/v1/';
+  const SUPABASE_KEY = 'sb_publishable_fBXYfiqv0nhs3E9UGhmA_Q_g9hDwLIx';
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -63,8 +63,8 @@ render();
 </script> <script type="module">
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-  const SUPABASE_URL = 'ISI_PROJECT_URL_KAMU';
-  const SUPABASE_KEY = 'ISI_PUBLISHABLE_KEY_KAMU';
+  const SUPABASE_URL = 'https://cpagfmhsrcbjlfyydxny.supabase.co/rest/v1/';
+  const SUPABASE_KEY = 'sb_publishable_fBXYfiqv0nhs3E9UGhmA_Q_g9hDwLIx';
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
