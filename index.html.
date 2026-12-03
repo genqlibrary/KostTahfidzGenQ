@@ -72,5 +72,16 @@ render();
 
   console.log('SatuDataGenQ terhubung ke Supabase!');
 </script>
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
+  const SUPABASE_URL = 'PROJECT_URL_KAMU';
+  const SUPABASE_KEY = 'PUBLISHABLE_KEY_KAMU';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.supabaseClient = supabase;
+
+  console.log('SatuDataGenQ terhubung ke Supabase!');
+</script>
 </body></html>
